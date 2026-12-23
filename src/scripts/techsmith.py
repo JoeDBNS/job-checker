@@ -22,7 +22,7 @@ def RunScan():
         page.goto(GetPostingsUrl(url_host, url_path))
 
         print('TASK:\tWait --> .careers')
-        page.wait_for_selector('.careers')
+        page.wait_for_selector('.careers', timeout=5000)
         print('TASK:\tFound --> .careers')
 
         soup = BeautifulSoup(page.content(), features='html.parser')

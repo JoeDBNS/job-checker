@@ -23,10 +23,10 @@ def RunScan():
         page.goto(GetPostingsUrlByPage(url_host, url_path, page_number))
 
         print('TASK:\tWait --> #job-postings-number')
-        page.wait_for_selector('#job-postings-number')
+        page.wait_for_selector('#job-postings-number', timeout=5000)
 
         print('TASK:\tWait --> #job-list-container')
-        page.wait_for_selector('#job-list-container')
+        page.wait_for_selector('#job-list-container', timeout=5000)
 
         soup = BeautifulSoup(page.content(), features='html.parser')
 
@@ -80,7 +80,7 @@ def RunScan():
             page.goto(GetPostingsUrlByPage(url_host, url_path, page_number))
 
             print('TASK:\tWait --> #job-list-container')
-            page.wait_for_selector('#job-list-container')
+            page.wait_for_selector('#job-list-container', timeout=5000)
 
             soup = BeautifulSoup(page.content(), features='html.parser')
 

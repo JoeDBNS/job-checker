@@ -11,17 +11,29 @@ wb_content = {
     'sheets': []
 }
 
-som_worksheet = som.RunScan()
-wb_content['sheets'].append(som_worksheet)
+try:
+    som_worksheet = som.RunScan()
+    wb_content['sheets'].append(som_worksheet)
+except Exception as e:
+    print(f"Something went wrong: {e}")
 
-liquidweb_worksheet = liquidweb.RunScan()
-wb_content['sheets'].append(liquidweb_worksheet)
+try:
+    liquidweb_worksheet = liquidweb.RunScan()
+    wb_content['sheets'].append(liquidweb_worksheet)
+except Exception as e:
+    print(f"Something went wrong: {e}")
 
-dewpoint_worksheet = dewpoint.RunScan()
-wb_content['sheets'].append(dewpoint_worksheet)
+try:
+    dewpoint_worksheet = dewpoint.RunScan()
+    wb_content['sheets'].append(dewpoint_worksheet)
+except Exception as e:
+    print(f"Something went wrong: {e}")
 
-techsmith_worksheet = techsmith.RunScan()
-wb_content['sheets'].append(techsmith_worksheet)
+try:
+    techsmith_worksheet = techsmith.RunScan()
+    wb_content['sheets'].append(techsmith_worksheet)
+except Exception as e:
+    print(f"Something went wrong: {e}")
 
 con.Info('TASK:\tBuilding Xlsx')
 

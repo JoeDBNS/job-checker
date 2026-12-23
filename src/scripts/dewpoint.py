@@ -23,7 +23,7 @@ def RunScan():
 
         print('TASK:\tWait --> .bzOpening')
         page.mouse.wheel(0, 100) # triggers openings to load
-        page.wait_for_selector('.bzOpening')
+        page.wait_for_selector('.bzOpening', timeout=5000)
         print('TASK:\tFound --> .bzOpening')
 
         soup = BeautifulSoup(page.content(), features='html.parser')
