@@ -1,5 +1,4 @@
 import scripts.som as som
-import scripts.liquidweb as liquidweb
 import scripts.dewpoint as dewpoint
 import scripts.techsmith as techsmith
 import modules.module_xlsx_maker as xm
@@ -14,12 +13,6 @@ wb_content = {
 try:
     som_worksheet = som.RunScan()
     wb_content['sheets'].append(som_worksheet)
-except Exception as e:
-    print(f"Something went wrong: {e}")
-
-try:
-    liquidweb_worksheet = liquidweb.RunScan()
-    wb_content['sheets'].append(liquidweb_worksheet)
 except Exception as e:
     print(f"Something went wrong: {e}")
 
